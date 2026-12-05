@@ -1,0 +1,10 @@
+FEED ERROR: SoundHound AI (greenhouse/soundhoundinc): HTTP Error 404: Not Found
+FEED ERROR: Vimeo (greenhouse/vimeo): HTTP Error 404: Not Found
+FEED ERROR: Philo (greenhouse/philo): HTTP Error 404: Not Found
+FEED ERROR: Memfault (lever/memfault): HTTP Error 404: Not Found
+FEED ERROR: Moment Factory (lever/momentfactory): HTTP Error 404: Not Found
+FEED ERROR: LEGO (US) (workday/lego.wd103.myworkdayjobs.com/LEGO_External): HTTP Error 429: Too Many Requests
+FEED ERROR: Topgolf (workday/topgolf.wd501.myworkdayjobs.com/TopgolfCareers): HTTP Error 429: Too Many Requests
+FEED ERROR: Meow Wolf (workday/meowwolf.wd1.myworkdayjobs.com/MeowWolf): HTTP Error 429: Too Many Requests
+FEED ERROR: Warner Music Group (US) (workday/wmg.wd1.myworkdayjobs.com/WMGUS): HTTP Error 429: Too Many Requests
+27 new matches -> /home/runner/work/job-radar/job-radar/out/new_jobs_2026-12-05.md
