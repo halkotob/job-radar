@@ -1,0 +1,171 @@
+# Catch-up sweep - US title matches posted since 2026-11-28
+
+1 recent matches, 53 older still-open matches, 100 boards tried, 10 failed.
+
+## Systems Engineer - CI - Cloudflare
+- Location: Hybrid
+- Posted: 2026-11-30  |  Tier: 2-streaming-infra
+- Apply: https://boards.greenhouse.io/cloudflare/jobs/8418051?gh_jid=8418051
+- Description: About Us At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world’s largest networks that powers millions of websites and other Internet properties for customers ranging from individual bloggers to SMBs to Fortune 500 companies. Cloudflare protects and accelerates any Internet application online without adding hardware, installing software, or changing a line of code. Internet properties powered by Cloudflare all have web traffic routed through its intelligent global network, which gets smarter with every request. As a result, they see significant improvement in performance and a decrease in spam and other attacks. Cloudflare was named to Entrepreneur Magazine’s Top Company Cultures list and ranked among the World’s Most Innovative Companies by Fast Company. At Cloudflare, we’re not looking for people who wait for a polished roadmap; we’re looking for the builders who see the cracks in the Internet that everyone else has simply learned to live with. We value candidates who have the instinct to spot a "normalized" problem and the AI-native curiosity to create a solution using the latest tools. Our culture is built on iteration, leveraging AI to ship faster today to make it better tomorrow, while ensuring that every improvement, no matter how small, is shared across the team to lift everyone up. If you’re the type of person who values curiosity over bureaucracy, and that AI is a partner in solving tough problems to keep the Internet moving forward, you’ll fit right in. Available locations: Lisbon, Portugal Role Summary The Cloudflare CI team is reimagining continuous integration for the age of AI agents writing software. As AI dramatically increases the volume and velocity of code being produced, traditional CI has become the primary bottleneck to shipping safely. We are building the primitives on top of Cloudflare's Developer Platform that both Cloudflare and external platforms can use to build next-generation CI systems. In this role, you will partner closely with engineers across Cloudflare's Developer Platform and internal infrastructure teams to design, build, and operate high-throughput, low-latency, and rock-solid CI infrastructure from the ground up. We are looking for deeply technical systems builders who actively use AI coding agents in their own work, have felt the pain points of existing CI firsthand, and are excited to rethink software verification from first principles. This role may require fl...
+
+# Older still-open matches (posted before the window)
+
+- 2026-10-01 | Build Systems Engineer - 2K | Austin, Texas, United States | https://job-boards.greenhouse.io/2k/jobs/8010965003
+- 2026-10-01 | Build Systems Engineer - 2K | Los Angeles, California, United States | https://job-boards.greenhouse.io/2k/jobs/8006916003
+- 2026-10-28 | Salesforce Marketing Cloud (SFMC) Administrator & Solutions Engineer - AXS (AEG) | Los Angeles, CA | https://job-boards.greenhouse.io/aegworldwide/jobs/8922262002
+- 2026-07-28 | Systems Engineer - AXS (AEG) | Los Angeles, CA | https://job-boards.greenhouse.io/aegworldwide/jobs/8639534002
+- 2026-05-06 | Product Solutions Engineer | Observability - Bitmovin | USA | https://bitmovin.com/careers/8537089002?gh_jid=8537089002
+- 2026-10-25 | Customer Reliability Engineer - Cloudflare | Hybrid | https://boards.greenhouse.io/cloudflare/jobs/8317751?gh_jid=8317751
+- 2026-01-22 | Distributed Systems Engineer - Data Platform (Delivery, Database, Retrieval) - Cloudflare | Hybrid | https://boards.greenhouse.io/cloudflare/jobs/7462801?gh_jid=7462801
+- 2026-11-20 | Distributed Systems Engineer - Network Services - Cloudflare | Hybrid | https://boards.greenhouse.io/cloudflare/jobs/8401112?gh_jid=8401112
+- 2026-09-25 | Hardware Systems Engineer - Cloudflare | In-Office | https://boards.greenhouse.io/cloudflare/jobs/8223480?gh_jid=8223480
+- 2026-10-28 | Hardware Systems Engineer - Cloudflare | Hybrid | https://boards.greenhouse.io/cloudflare/jobs/8325821?gh_jid=8325821
+- 2026-11-04 | Hardware Systems Engineer, AI Hardware - Cloudflare | Hybrid | https://boards.greenhouse.io/cloudflare/jobs/8325834?gh_jid=8325834
+- 2026-11-04 | Hardware Systems Engineer, Hardware Tools / Firmware - Cloudflare | Hybrid | https://boards.greenhouse.io/cloudflare/jobs/8306486?gh_jid=8306486
+- 2026-11-18 | Hardware Systems Engineer, Tooling - Cloudflare | Hybrid | https://boards.greenhouse.io/cloudflare/jobs/8370313?gh_jid=8370313
+- 2026-07-13 | Partner Solutions Architect- Service Providers  Location New York/ New Jersey, Dallas, Denver or Seattle. - Cloudflare | Distributed | https://boards.greenhouse.io/cloudflare/jobs/8049820?gh_jid=8049820
+- 2026-09-11 | Solutions Architect, AI/Cloudflare Developer Platform  - Cloudflare | Hybrid | https://boards.greenhouse.io/cloudflare/jobs/8189858?gh_jid=8189858
+- 2026-10-13 | Systems Engineer, Browser Isolation - Cloudflare | Hybrid | https://boards.greenhouse.io/cloudflare/jobs/8276155?gh_jid=8276155
+- 2026-09-04 | Systems Engineer - Database Platform - Cloudflare | Hybrid | https://boards.greenhouse.io/cloudflare/jobs/8158016?gh_jid=8158016
+- 2026-07-07 | Systems Engineer (Data Intelligence & Analytics Team) - Cloudflare | In-Office | https://boards.greenhouse.io/cloudflare/jobs/8022909?gh_jid=8022909
+- 2026-07-09 | Systems Engineer, Data Intelligence & Analytics Team - Cloudflare | In-Office | https://boards.greenhouse.io/cloudflare/jobs/8050813?gh_jid=8050813
+- 2026-11-18 | Systems Engineer, Data Loss Prevention - Cloudflare | Hybrid | https://boards.greenhouse.io/cloudflare/jobs/8386246?gh_jid=8386246
+- 2026-10-08 | Systems Engineer - Data Security - Cloudflare | Hybrid | https://boards.greenhouse.io/cloudflare/jobs/8257140?gh_jid=8257140
+- 2026-10-13 | Systems Engineer, DNS - Cloudflare | Hybrid | https://boards.greenhouse.io/cloudflare/jobs/8275392?gh_jid=8275392
+- 2026-09-03 | Systems Engineer, Growth Engineering - Cloudflare | Hybrid | https://boards.greenhouse.io/cloudflare/jobs/8175620?gh_jid=8175620
+- 2026-11-18 | Systems Engineer - iOS - Cloudflare | In-Office | https://boards.greenhouse.io/cloudflare/jobs/8398448?gh_jid=8398448
+- 2026-03-24 | Systems Engineer, MAPS - Cloudflare | Hybrid | https://boards.greenhouse.io/cloudflare/jobs/7742773?gh_jid=7742773
+- 2026-11-20 | Systems Engineer - Network Data Plane Software - Cloudflare | Hybrid | https://boards.greenhouse.io/cloudflare/jobs/8401119?gh_jid=8401119
+- 2026-11-20 | Systems Engineer - Network Software Performance - Cloudflare | Hybrid | https://boards.greenhouse.io/cloudflare/jobs/8401122?gh_jid=8401122
+- 2026-07-27 | Systems Engineer, Product Platform Tools - Cloudflare | Hybrid | https://boards.greenhouse.io/cloudflare/jobs/8089031?gh_jid=8089031
+- 2026-08-27 | Systems Engineer, SSL/TLS Team - Cloudflare | Hybrid | https://boards.greenhouse.io/cloudflare/jobs/8130936?gh_jid=8130936
+- 2026-10-28 | Systems Reliability Engineer - Core - Cloudflare | Hybrid | https://boards.greenhouse.io/cloudflare/jobs/8324908?gh_jid=8324908
+- 2026-11-17 | Technical Account Manager - Cloudflare | Hybrid | https://boards.greenhouse.io/cloudflare/jobs/8395178?gh_jid=8395178
+- 2026-09-28 | Technical Account Manager - Cloudflare | Hybrid | https://boards.greenhouse.io/cloudflare/jobs/8220734?gh_jid=8220734
+- 2026-11-10 | Technical Account Manager  - Cloudflare | Hybrid | https://boards.greenhouse.io/cloudflare/jobs/8245695?gh_jid=8245695
+- 2026-08-13 | QA/DevOps Engineer - Discord | San Francisco Bay Area or Remote (U.S.) | https://job-boards.greenhouse.io/discord/jobs/8703614002
+- 2026-10-20 | Global AV Events and Production Engineer - Fastly | Denver, CO; San Francisco, CA | https://www.fastly.com/about/jobs/apply?gh_jid=8301586
+- 2026-11-17 | Technical Program Manager, AI - Figma | New York, NY • United States | https://boards.greenhouse.io/figma/jobs/6261622004?gh_jid=6261622004
+- 2026-06-12 | Technical Program Manager - Infrastructure - Figma | San Francisco, CA • New York, NY • United States | https://boards.greenhouse.io/figma/jobs/6020719004?gh_jid=6020719004
+- 2026-10-19 | Quality Assurance Engineer - Hudl | Lincoln, NE, United States; Omaha, NE, United States | https://job-boards.greenhouse.io/hudl/jobs/8223845
+- 2026-02-02 | Systems Engineer II  - May Mobility | Ann Arbor, MI - Hybrid | https://job-boards.greenhouse.io/maymobility/jobs/8395061002
+- 2026-10-23 | Associate Producer - Naughty Dog | United States, Santa Monica, CA | https://job-boards.greenhouse.io/naughtydog/jobs/6232209004
+- 2026-08-17 | Hardware Reliability Engineer  - Oura | Hybrid - San Francisco, California | https://job-boards.greenhouse.io/oura/jobs/4371707009
+- 2026-08-17 | Hardware Signal Quality Test Engineer  - Oura | On-site - San Francisco, California | https://job-boards.greenhouse.io/oura/jobs/4371778009
+- 2026-04-14 | Technical Program Manager, Hardware Sensing - Oura | Hybrid - San Francisco, California | https://job-boards.greenhouse.io/oura/jobs/4215787009
+- 2026-05-21 | Technical Program Manager, Packaging  - Oura | On-site - San Francisco, California | https://job-boards.greenhouse.io/oura/jobs/4257181009
+- 2026-11-02 | Software QA Engineer 2 - PlayStation Studios (Santa Monica, Sucker Punch) | United States, San Mateo, CA | https://job-boards.greenhouse.io/sonyinteractiveentertainmentglobal/jobs/6232171004
+- 2026-09-28 | Technical Producer II, Infrastructure - Central Technology - Riot Games | Los Angeles, USA | https://www.riotgames.com/en/work-with-us/job/8234677?gh_jid=8234677
+- 2026-11-11 | Platform Engineer - Rushdown Studios | United States (Remote) | https://job-boards.greenhouse.io/rushdownstudios/jobs/4503214009
+- 2026-11-06 | Manager, Firmware Engineering - Samsara | Remote - US | https://www.samsara.com/company/careers/roles/8359947?gh_jid=8359947
+- 2026-10-23 | Technical Account Manager - Samsara | Remote - US; USA | https://www.samsara.com/company/careers/roles/8281716?gh_jid=8281716
+- 2026-10-13 | Technical Program Manager (NPI) - WHOOP | Boston, MA | https://jobs.ashbyhq.com/whoop/bb79c08d-af48-449c-ba31-2c4b75ab77e1
+- 2026-10-20 | Systems Engineer II, Endpoint - WHOOP | Boston, MA | https://jobs.ashbyhq.com/whoop/dc4606a5-b412-4943-acdb-7333b05c8ffe
+- 2026-11-24 | Solutions Architect, AdTech - Wurl | Remote - United States | https://job-boards.greenhouse.io/wurljobs/jobs/4731770006
+- 2026-09-01 | Build Engineer - thatgamecompany | Remote - US (remote ok) | https://jobs.ashbyhq.com/thatgamecompany/c89ddd00-9e03-44a0-b78f-1183a95b8632
+
+# Failed boards
+
+- NetherRealm Studios (workday/warnerbros.wd5.myworkdayjobs.com/global): HTTP Error 429: Too Many Requests
+- Raven Software (workday/xboxgaming.wd1.myworkdayjobs.com/External): HTTP Error 429: Too Many Requests
+- Gentex / Klipsch (workday/gentex.wd5.myworkdayjobs.com/Gentex): HTTP Error 429: Too Many Requests
+- Sonos (workday/sonos.wd1.myworkdayjobs.com/Sonos): HTTP Error 429: Too Many Requests
+- Meow Wolf (workday/meowwolf.wd1.myworkdayjobs.com/MeowWolf): HTTP Error 429: Too Many Requests
+- Pixar (workday/pixar.wd5.myworkdayjobs.com/Pixar_External_Career_Site): HTTP Error 429: Too Many Requests
+- LEGO (US) (workday/lego.wd103.myworkdayjobs.com/LEGO_External): HTTP Error 429: Too Many Requests
+- Logitech (workday/logitech.wd5.myworkdayjobs.com/Logitech): HTTP Error 429: Too Many Requests
+- Topgolf (workday/topgolf.wd501.myworkdayjobs.com/TopgolfCareers): HTTP Error 429: Too Many Requests
+- Warner Music Group (US) (workday/wmg.wd1.myworkdayjobs.com/WMGUS): HTTP Error 429: Too Many Requests
+
+# Per-board counts
+
+- Epic Games: 79 US/unclear postings, 0 title matches
+- Riot Games: 96 US/unclear postings, 1 title matches
+- Roblox: 236 US/unclear postings, 0 title matches
+- Bungie: 2 US/unclear postings, 0 title matches
+- Scopely: 53 US/unclear postings, 0 title matches
+- 2K: 46 US/unclear postings, 2 title matches
+- Twitch: 53 US/unclear postings, 0 title matches
+- Spotify: 35 US/unclear postings, 0 title matches
+- Roku: 59 US/unclear postings, 0 title matches
+- Mux: 1 US/unclear postings, 0 title matches
+- Cloudflare: 537 US/unclear postings, 29 title matches
+- Fastly: 41 US/unclear postings, 1 title matches
+- Bitmovin: 5 US/unclear postings, 1 title matches
+- JW Player: 2 US/unclear postings, 0 title matches
+- Figma: 87 US/unclear postings, 2 title matches
+- Descript: 11 US/unclear postings, 0 title matches
+- Hudl: 25 US/unclear postings, 1 title matches
+- Cameo: 0 US/unclear postings, 0 title matches
+- SeatGeek: 33 US/unclear postings, 0 title matches
+- Discord: 31 US/unclear postings, 1 title matches
+- SoundCloud: 7 US/unclear postings, 0 title matches
+- Tubi: 17 US/unclear postings, 0 title matches
+- Jam City: 12 US/unclear postings, 0 title matches
+- Kabam: 3 US/unclear postings, 0 title matches
+- Naughty Dog: 13 US/unclear postings, 1 title matches
+- Insomniac Games: 7 US/unclear postings, 0 title matches
+- Splice: 3 US/unclear postings, 0 title matches
+- Patreon: 16 US/unclear postings, 0 title matches
+- Fubo: 6 US/unclear postings, 0 title matches
+- Kickstarter: 3 US/unclear postings, 0 title matches
+- Epidemic Sound: 5 US/unclear postings, 0 title matches
+- Crunchyroll: 49 US/unclear postings, 0 title matches
+- Vox Media: 22 US/unclear postings, 0 title matches
+- Genius Sports: 14 US/unclear postings, 0 title matches
+- WHOOP: 101 US/unclear postings, 2 title matches
+- Strava: 23 US/unclear postings, 0 title matches
+- Peloton: 39 US/unclear postings, 0 title matches
+- Rockstar Games: 5 US/unclear postings, 0 title matches
+- Rushdown Studios: 2 US/unclear postings, 1 title matches
+- Bonfire Studios: 1 US/unclear postings, 0 title matches
+- PlayStation Studios (Santa Monica, Sucker Punch): 126 US/unclear postings, 1 title matches
+- Perforce Software: 4 US/unclear postings, 0 title matches
+- Modulate: 1 US/unclear postings, 0 title matches
+- thatgamecompany: 18 US/unclear postings, 1 title matches
+- Second Dinner: 0 US/unclear postings, 0 title matches
+- Universal Audio: 0 US/unclear postings, 0 title matches
+- DistroKid: 1 US/unclear postings, 0 title matches
+- Fender: 17 US/unclear postings, 0 title matches
+- Audinate: 2 US/unclear postings, 0 title matches
+- Scribd / Everand: 16 US/unclear postings, 0 title matches
+- Substack: 19 US/unclear postings, 0 title matches
+- Philo: 3 US/unclear postings, 0 title matches
+- Wurl: 8 US/unclear postings, 1 title matches
+- Eventbrite: 1 US/unclear postings, 0 title matches
+- LiveKit: 25 US/unclear postings, 0 title matches
+- Restream: 1 US/unclear postings, 0 title matches
+- MUBI: 1 US/unclear postings, 0 title matches
+- Teamworks: 12 US/unclear postings, 0 title matches
+- Zwift: 5 US/unclear postings, 0 title matches
+- Hologram: 3 US/unclear postings, 0 title matches
+- Oura: 87 US/unclear postings, 4 title matches
+- Samsara: 210 US/unclear postings, 2 title matches
+- May Mobility: 31 US/unclear postings, 1 title matches
+- Tonies: 11 US/unclear postings, 0 title matches
+- Hasbro / Wizards of the Coast: 51 US/unclear postings, 0 title matches
+- A24: 10 US/unclear postings, 0 title matches
+- Fandom: 7 US/unclear postings, 0 title matches
+- Laika: 0 US/unclear postings, 0 title matches
+- Exploding Kittens: 3 US/unclear postings, 0 title matches
+- AXS (AEG): 122 US/unclear postings, 2 title matches
+- Vivid Seats: 4 US/unclear postings, 0 title matches
+- DICE: 7 US/unclear postings, 0 title matches
+- Disguise: 0 US/unclear postings, 0 title matches
+- Runway: 3 US/unclear postings, 0 title matches
+- Tonal: 20 US/unclear postings, 0 title matches
+- Warner Music Group (tech): 0 US/unclear postings, 0 title matches
+- Jackbox Games: 0 US/unclear postings, 0 title matches
+- High Voltage Software: 0 US/unclear postings, 0 title matches
+- Owlchemy Labs: 0 US/unclear postings, 0 title matches
+- Double Fine: 0 US/unclear postings, 0 title matches
+- Automattic: 0 US/unclear postings, 0 title matches
+- Bookshop.org: 0 US/unclear postings, 0 title matches
+- Ghost: 0 US/unclear postings, 0 title matches
+- Encyclopaedia Britannica: 0 US/unclear postings, 0 title matches
+- Wowza: 0 US/unclear postings, 0 title matches
+- Balena: 0 US/unclear postings, 0 title matches
+- Pixomondo: 0 US/unclear postings, 0 title matches
+- Foundry: 0 US/unclear postings, 0 title matches
+- Ingram Content Group: 16 US/unclear postings, 0 title matches
+- Sportradar: 49 US/unclear postings, 0 title matches
