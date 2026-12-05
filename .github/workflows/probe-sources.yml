@@ -13,7 +13,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: sh scripts/probe3.sh
+      - run: python3 scripts/sweep.py
       - name: Save results to the test branch
         if: always()
         run: |

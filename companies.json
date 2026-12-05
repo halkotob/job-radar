@@ -1,5 +1,5 @@
 {
-  "_note": "ats = greenhouse | lever | ashby | workable | smartrecruiters (slug = the company's board name in the feed URL), or workday (host, tenant, site from the careers URL; optional location_filter regex). Add companies by copying a line. Original 37 verified live 2026-11-24; tier-4 expansion companies (approved 2026-11-29) added 2026-12-05.",
+  "_note": "ats = greenhouse | lever | ashby | workable | smartrecruiters (slug = the company's board name in the feed URL), or workday (host, tenant, site from the careers URL; optional location_filter regex). Most Workday sites block GitHub's servers (HTTP 429), so none are listed yet. Add companies by copying a line. Original 37 verified live 2026-11-24; tier-4 expansion companies (approved 2026-11-29) added 2026-12-05.",
   "companies": [
     {"name": "Epic Games", "ats": "greenhouse", "slug": "epicgames", "tier": "1-games"},
     {"name": "Riot Games", "ats": "greenhouse", "slug": "riotgames", "tier": "1-games"},
@@ -47,14 +47,12 @@
     {"name": "thatgamecompany", "ats": "ashby", "slug": "thatgamecompany", "tier": "4-games"},
     {"name": "Second Dinner", "ats": "ashby", "slug": "seconddinner", "tier": "4-games"},
     {"name": "Universal Audio", "ats": "greenhouse", "slug": "universalaudio", "tier": "4-audio"},
-    {"name": "SoundHound AI", "ats": "greenhouse", "slug": "soundhoundinc", "tier": "4-audio"},
     {"name": "DistroKid", "ats": "greenhouse", "slug": "distrokid", "tier": "4-audio"},
     {"name": "Fender", "ats": "greenhouse", "slug": "fender", "tier": "4-audio"},
     {"name": "Audinate", "ats": "lever", "slug": "audinate", "tier": "4-audio"},
     {"name": "Scribd / Everand", "ats": "ashby", "slug": "ScribdInc", "tier": "4-books"},
     {"name": "Substack", "ats": "ashby", "slug": "substack", "tier": "4-books"},
-    {"name": "Vimeo", "ats": "greenhouse", "slug": "vimeo", "tier": "4-video-live"},
-    {"name": "Philo", "ats": "greenhouse", "slug": "philo", "tier": "4-video-live"},
+    {"name": "Philo", "ats": "ashby", "slug": "philo", "tier": "4-video-live"},
     {"name": "Wurl", "ats": "greenhouse", "slug": "wurljobs", "tier": "4-video-live"},
     {"name": "Eventbrite", "ats": "greenhouse", "slug": "eventbriteinc", "tier": "4-video-live"},
     {"name": "LiveKit", "ats": "ashby", "slug": "livekit", "tier": "4-video-live"},
@@ -66,14 +64,12 @@
     {"name": "Oura", "ats": "greenhouse", "slug": "oura", "tier": "4-iot"},
     {"name": "Samsara", "ats": "greenhouse", "slug": "samsara", "tier": "4-iot"},
     {"name": "May Mobility", "ats": "greenhouse", "slug": "maymobility", "tier": "4-iot"},
-    {"name": "Memfault", "ats": "lever", "slug": "memfault", "tier": "4-iot"},
     {"name": "Tonies", "ats": "ashby", "slug": "tonies", "tier": "4-iot"},
     {"name": "Hasbro / Wizards of the Coast", "ats": "greenhouse", "slug": "hasbro", "tier": "4-experiences"},
     {"name": "A24", "ats": "greenhouse", "slug": "a24", "tier": "4-experiences"},
     {"name": "Fandom", "ats": "greenhouse", "slug": "fandom", "tier": "4-experiences"},
     {"name": "Laika", "ats": "greenhouse", "slug": "laika", "tier": "4-experiences"},
     {"name": "Exploding Kittens", "ats": "lever", "slug": "explodingkittens", "tier": "4-experiences"},
-    {"name": "Moment Factory", "ats": "lever", "slug": "momentfactory", "tier": "4-experiences"},
     {"name": "AXS (AEG)", "ats": "greenhouse", "slug": "aegworldwide", "tier": "4-video-live"},
     {"name": "Vivid Seats", "ats": "greenhouse", "slug": "vividseatsllc", "tier": "4-video-live"},
     {"name": "DICE", "ats": "greenhouse", "slug": "dicefm-careers", "tier": "4-video-live"},
@@ -94,10 +90,6 @@
     {"name": "Pixomondo", "ats": "workable", "slug": "pxo", "tier": "4-experiences"},
     {"name": "Foundry", "ats": "workable", "slug": "foundry", "tier": "4-experiences"},
     {"name": "Ingram Content Group", "ats": "smartrecruiters", "slug": "IngramContentGroup1", "tier": "4-books"},
-    {"name": "Sportradar", "ats": "smartrecruiters", "slug": "Sportradar", "tier": "4-video-live"},
-    {"name": "LEGO (US)", "ats": "workday", "host": "lego.wd103.myworkdayjobs.com", "tenant": "lego", "site": "LEGO_External", "tier": "4-experiences"},
-    {"name": "Topgolf", "ats": "workday", "host": "topgolf.wd501.myworkdayjobs.com", "tenant": "topgolf", "site": "TopgolfCareers", "tier": "4-experiences"},
-    {"name": "Meow Wolf", "ats": "workday", "host": "meowwolf.wd1.myworkdayjobs.com", "tenant": "meowwolf", "site": "MeowWolf", "tier": "4-experiences"},
-    {"name": "Warner Music Group (US)", "ats": "workday", "host": "wmg.wd1.myworkdayjobs.com", "tenant": "wmg", "site": "WMGUS", "tier": "4-experiences"}
+    {"name": "Sportradar", "ats": "smartrecruiters", "slug": "Sportradar", "tier": "4-video-live"}
   ]
 }

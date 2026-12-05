@@ -1,23 +1,16 @@
 {
-  "_note": "Whole-word, case-insensitive title matching. A job is kept if its title has any include term and no exclude term. Tune freely.",
+  "_note": "Whole-word, case-insensitive title matching. A job is kept if its title has any include term and no exclude term. Tune freely. us_only drops postings whose location is clearly outside the US (vague ones like 'Remote' or 'Hybrid' are kept for the ranker); add places to non_us_terms or us_terms to tune it.",
   "include_title": [
-    "devops", "sre", "site reliability", "reliability engineer",
-    "cloud engineer", "cloud infrastructure", "infrastructure engineer", "platform engineer",
-    "systems engineer", "production engineer",
-    "build engineer", "release engineer", "build and release", "build & release", "build programmer", "ci engineer",
-    "online services", "live operations", "live ops", "liveops",
-    "technical producer", "associate producer", "production coordinator",
-    "technical program manager", "technical project manager", "tpm",
-    "solutions architect", "solutions engineer", "technical account manager",
-    "qa engineer", "quality assurance engineer", "test engineer", "lqa",
-    "streaming", "video infrastructure", "video engineer", "media engineer", "media platform", "media infrastructure",
-    "audio engineer", "audio software", "audio programmer", "audio platform", "real-time", "realtime",
-    "iot", "embedded software", "firmware",
-    "tools engineer", "pipeline engineer", "creative technologist"
+    "devops", "sre", "site reliability", "reliability engineer", "cloud engineer", "cloud infrastructure", "infrastructure engineer", "platform engineer", "systems engineer", "production engineer", "build engineer", "release engineer", "build and release", "build & release", "build programmer", "ci engineer", "online services", "live operations", "live ops", "liveops", "technical producer", "associate producer", "production coordinator", "technical program manager", "technical project manager", "tpm", "solutions architect", "solutions engineer", "technical account manager", "qa engineer", "quality assurance engineer", "test engineer", "lqa", "streaming", "video infrastructure", "video engineer", "media engineer", "media platform", "media infrastructure", "audio engineer", "audio software", "audio programmer", "audio platform", "real-time", "realtime", "iot", "embedded software", "firmware", "tools engineer", "pipeline engineer", "creative technologist"
   ],
   "exclude_title": [
-    "senior", "sr", "lead", "iii", "iv",
-    "principal", "staff", "director", "head of", "vp", "vice president", "distinguished",
-    "intern", "internship", "phd"
+    "senior", "sr", "lead", "iii", "iv", "principal", "staff", "director", "head of", "vp", "vice president", "distinguished", "intern", "internship", "phd"
+  ],
+  "us_only": true,
+  "us_terms": [
+    "Puerto Rico"
+  ],
+  "non_us_terms": [
+    "Canada", "Ontario", "Quebec", "Qu\u00e9bec", "British Columbia", "Alberta", "Toronto", "Montreal", "Montr\u00e9al", "Vancouver", "Calgary", "Edmonton", "Ottawa", "Waterloo, ON", "Mexico", "M\u00e9xico", "Guadalajara", "Brazil", "Brasil", "S\u00e3o Paulo", "Sao Paulo", "Argentina", "Buenos Aires", "Colombia", "Bogot\u00e1", "Chile", "Santiago", "Peru", "Uruguay", "Costa Rica", "LATAM", "United Kingdom", "UK", "England", "Scotland", "Wales", "London", "Manchester", "Edinburgh", "Glasgow", "Guildford", "Leamington Spa", "Brighton", "Ireland", "Dublin", "Germany", "Berlin", "Munich", "M\u00fcnchen", "Hamburg", "Frankfurt", "Cologne", "France", "Paris", "Lyon", "Montpellier", "Spain", "Madrid", "Barcelona", "Portugal", "Lisbon", "Porto", "Italy", "Milan", "Rome", "Netherlands", "Amsterdam", "Belgium", "Brussels", "Switzerland", "Zurich", "Z\u00fcrich", "Geneva", "Austria", "Vienna", "Sweden", "Stockholm", "Malm\u00f6", "Norway", "Oslo", "Denmark", "Copenhagen", "Billund", "Finland", "Helsinki", "Poland", "Warsaw", "Krak\u00f3w", "Krakow", "Wroc\u0142aw", "Pozna\u0144", "Czech", "Prague", "Romania", "Bucharest", "Hungary", "Budapest", "Serbia", "Belgrade", "Slovenia", "Ljubljana", "Ukraine", "Kyiv", "Estonia", "Tallinn", "Lithuania", "Vilnius", "Latvia", "Greece", "Athens", "Turkey", "Istanbul", "Israel", "Tel Aviv", "Cyprus", "Malta", "EMEA", "Europe", "APAC", "India", "Bangalore", "Bengaluru", "Hyderabad", "Pune", "Chennai", "Mumbai", "Noida", "Gurgaon", "Gurugram", "Delhi", "China", "Shanghai", "Beijing", "Shenzhen", "Hangzhou", "Hong Kong", "Taiwan", "Taipei", "Japan", "Tokyo", "Osaka", "Korea", "Seoul", "Singapore", "Philippines", "Manila", "Vietnam", "Thailand", "Bangkok", "Malaysia", "Kuala Lumpur", "Indonesia", "Jakarta", "Australia", "Sydney", "Melbourne", "Brisbane", "Adelaide", "Perth", "New Zealand", "Auckland", "Wellington", "South Africa", "Cape Town", "Nigeria", "Lagos", "Kenya", "Egypt", "UAE", "Dubai", "Saudi Arabia"
   ]
 }
