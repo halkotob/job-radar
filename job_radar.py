@@ -31,7 +31,6 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 FEEDS = {
     "greenhouse": "https://boards-api.greenhouse.io/v1/boards/{slug}/jobs?content=true",
-    "greenhouse_eu": "https://boards-api.eu.greenhouse.io/v1/boards/{slug}/jobs?content=true",
     "lever": "https://api.lever.co/v0/postings/{slug}?mode=json",
     "ashby": "https://api.ashbyhq.com/posting-api/job-board/{slug}",
     "workable": "https://apply.workable.com/api/v1/widget/accounts/{slug}",
@@ -70,6 +69,8 @@ def fetch_paged_smartrecruiters(slug):
 
 
 def fetch_paged_workday(c):
+    # Many Workday sites sit behind bot protection that answers 429 to cloud
+    # servers like GitHub's. That's a refusal, not a hiccup: report it and move on.
     url = WD_LIST.format(host=c["host"], tenant=c["tenant"], site=c["site"])
     items, offset, total = [], 0, None
     while offset < WD_MAX_JOBS:
@@ -150,7 +151,7 @@ def normalize(ats, c, data):
     """Return a list of dicts: id, company, title, location, url, posted, description."""
     company = c["name"]
     jobs = []
-    if ats in ("greenhouse", "greenhouse_eu"):
+    if ats == "greenhouse":
         for j in data.get("jobs", []):
             jobs.append({
                 "id": str(j["id"]),
@@ -200,7 +201,7 @@ def normalize(ats, c, data):
     elif ats == "smartrecruiters":
         for j in data:
             loc = j.get("location") or {}
-            where = loc.get("fullLocation") or ", ".join(x for x in (loc.get("city"), loc.get("region"), loc.get("country")) if x)
+            where = ", ".join(x for x in (loc.get("city"), loc.get("region"), loc.get("country")) if x) or loc.get("fullLocation", "")
             jobs.append({
                 "id": str(j["id"]),
                 "title": j.get("name", ""),
