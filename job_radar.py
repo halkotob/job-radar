@@ -240,6 +240,39 @@ def word_match(term, text):
     return re.search(r"(?<![a-z0-9])" + re.escape(term.lower()) + r"(?![a-z0-9])", text) is not None
 
 
+US_NAMES = [
+    "Alabama", "Alaska", "Arizona", "Arkansas", "California", "Colorado", "Connecticut", "Delaware",
+    "Florida", "Georgia", "Hawaii", "Idaho", "Illinois", "Indiana", "Iowa", "Kansas",
+    "Kentucky", "Louisiana", "Maine", "Maryland", "Massachusetts", "Michigan", "Minnesota", "Mississippi",
+    "Missouri", "Montana", "Nebraska", "Nevada", "New Hampshire", "New Jersey", "New Mexico", "New York",
+    "North Carolina", "North Dakota", "Ohio", "Oklahoma", "Oregon", "Pennsylvania", "Rhode Island", "South Carolina",
+    "South Dakota", "Tennessee", "Texas", "Utah", "Vermont", "Virginia", "Washington", "West Virginia",
+    "Wisconsin", "Wyoming",
+]
+US_ABBR = ("AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ "
+           "NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY DC").split()
+
+
+def _word(term, text):
+    return re.search(r"(?<![A-Za-z])" + re.escape(term) + r"(?![A-Za-z])", text, re.I) is not None
+
+
+def is_us_or_unclear(loc, filters):
+    """True unless the location is clearly outside the US.
+    A posting listing any US place is kept; so is anything vague ("Remote",
+    "Hybrid", blank, "3 Locations"), so the ranker can decide."""
+    loc = (loc or "").strip()
+    if not loc:
+        return True
+    us_terms = ["United States", "USA", "U.S.", "US", "Americas"] + US_NAMES + filters.get("us_terms", [])
+    if any(_word(t, loc) for t in us_terms):
+        return True
+    # two-letter state codes only count in capitals after a comma, dash or space ("Austin, TX", "Remote-TX")
+    if re.search(r"(?:^|[,\-\s(])(" + "|".join(US_ABBR) + r")(?![A-Za-z])", loc):
+        return True
+    return not any(_word(t, loc) for t in filters.get("non_us_terms", []))
+
+
 def location_ok(c, job, final=False):
     """Optional per-company "location_filter" regex, for big shared career sites
     (e.g. Warner Bros. Games -> only NetherRealm's Chicago roles). Workday shows
@@ -277,7 +310,7 @@ def main():
     seen_path = HERE / "seen.json"
     seen = set(load(seen_path, []))
 
-    new, errors, checked = [], [], 0
+    new, errors, checked, outside_us = [], [], 0, 0
     for c in companies:
         try:
             jobs = fetch_company(c)
@@ -287,6 +320,10 @@ def main():
             continue
         jobs = [j for j in jobs if location_ok(c, j)]
         checked += len(jobs)
+        if filters.get("us_only"):
+            kept = [j for j in jobs if is_us_or_unclear(j["location"], filters)]
+            outside_us += len(jobs) - len(kept)
+            jobs = kept
         for j in jobs:
             if j["key"] not in seen and keep(j, filters):
                 if c["ats"] in ("workday", "smartrecruiters", "workable") and (
@@ -294,6 +331,8 @@ def main():
                     enrich(c, j)  # Workday's list has no real date or description
                     if not location_ok(c, j, final=True):
                         continue
+                    if filters.get("us_only") and not is_us_or_unclear(j["location"], filters):
+                        continue  # Workday's real location only shows on the detail page
                 j["tier"] = c.get("tier", "")
                 new.append(j)
 
@@ -303,7 +342,8 @@ def main():
     out_file = out_dir / f"new_jobs_{today}.md"
 
     lines = [f"# New matching jobs - {today}",
-             f"{len(new)} new matches from {checked} postings across {len(companies)} companies.", ""]
+             f"{len(new)} new matches from {checked} postings across {len(companies)} companies"
+             + (f" ({outside_us} postings outside the US skipped)." if filters.get("us_only") else "."), ""]
     for j in sorted(new, key=lambda x: (x["tier"], x["company"], x["title"])):
         lines.append(f"## {j['title']} - {j['company']}")
         lines.append(f"- Location: {j['location'] or 'n/a'}")

@@ -36,7 +36,7 @@ Checks the public job feeds (Greenhouse, Lever, Ashby, Workable, SmartRecruiters
 | `discover.py` | Works out which system a company uses (Greenhouse, Lever or Ashby; add Workable, SmartRecruiters and Workday companies by hand) |
 | `companies.json` | Companies checked daily. Feed boards need `ats` + `slug`; Workday needs `host`, `tenant`, `site` (from the careers URL) and can take a `location_filter` |
 | `candidates.json` | Companies to probe next. Add names here, then run Discover feeds |
-| `filters.json` | Title words to keep and drop. Matching is whole-word, so "SRE" won't match "measure" |
+| `filters.json` | Title words to keep and drop (whole-word, so "SRE" won't match "measure"), and `us_only`, which skips postings clearly outside the US. Vague locations like "Remote" are kept; tune with `non_us_terms` and `us_terms` |
 | `seen.json` | Jobs already reported. Delete it to start fresh |
 
 ## Run locally (optional)
