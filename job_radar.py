@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-job_radar.py - pull public job feeds (Greenhouse, Lever, Ashby) for a list of
-target companies, keep only roles that match your search terms, and write out
-the ones you haven't seen before.
+job_radar.py - pull public job feeds (Greenhouse, Lever, Ashby, Workable,
+SmartRecruiters, Workday) for a list of target companies, keep only roles that
+match your search terms, and write out the ones you haven't seen before.
 
 Usage:
     python3 job_radar.py                  # normal daily run
@@ -23,6 +23,8 @@ import html
 import json
 import re
 import sys
+import time
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -31,16 +33,110 @@ FEEDS = {
     "greenhouse": "https://boards-api.greenhouse.io/v1/boards/{slug}/jobs?content=true",
     "lever": "https://api.lever.co/v0/postings/{slug}?mode=json",
     "ashby": "https://api.ashbyhq.com/posting-api/job-board/{slug}",
+    "workable": "https://apply.workable.com/api/v1/widget/accounts/{slug}",
 }
+SR_LIST = "https://api.smartrecruiters.com/v1/companies/{slug}/postings?limit=100&offset={offset}"
+WORKABLE_JOB = "https://apply.workable.com/api/v2/accounts/{slug}/jobs/{id}"
+WD_LIST = "https://{host}/wday/cxs/{tenant}/{site}/jobs"
+WD_JOB = "https://{host}/wday/cxs/{tenant}/{site}{path}"
+WD_PAGE = 20          # Workday's maximum page size
+WD_MAX_JOBS = 3000    # safety cap per Workday site
 DESC_CHARS = 1500  # how much of each description to keep in the digest
 
 
 # ---------- fetching ----------
 
-def fetch_json(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "job-radar/1.0"})
+def fetch_json(url, body=None):
+    headers = {"User-Agent": "job-radar/1.0", "Accept": "application/json"}
+    data = None
+    if body is not None:  # Workday's job list is a POST with a JSON body
+        data = json.dumps(body).encode("utf-8")
+        headers["Content-Type"] = "application/json"
+    req = urllib.request.Request(url, data=data, headers=headers)
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.loads(r.read().decode("utf-8"))
+
+
+def fetch_paged_smartrecruiters(slug):
+    items, offset = [], 0
+    while True:
+        page = fetch_json(SR_LIST.format(slug=urllib.parse.quote(slug), offset=offset))
+        content = page.get("content", [])
+        items += content
+        offset += len(content)
+        if not content or offset >= page.get("totalFound", 0):
+            return items
+
+
+def fetch_paged_workday(c):
+    # Many Workday sites sit behind bot protection that answers 429 to cloud
+    # servers like GitHub's. That's a refusal, not a hiccup: report it and move on.
+    url = WD_LIST.format(host=c["host"], tenant=c["tenant"], site=c["site"])
+    items, offset, total = [], 0, None
+    while offset < WD_MAX_JOBS:
+        page = fetch_json(url, {"appliedFacets": {}, "limit": WD_PAGE, "offset": offset, "searchText": ""})
+        posts = page.get("jobPostings", [])
+        if total is None:
+            total = page.get("total", 0)  # only the first page reports the real total
+        items += posts
+        offset += WD_PAGE
+        if not posts or offset >= total:
+            break
+        time.sleep(0.2)  # be polite to one host
+    return items
+
+
+def workday_posted(text):
+    # "Posted Today" / "Posted Yesterday" / "Posted 3 Days Ago" / "Posted 30+ Days Ago"
+    t = (text or "").lower()
+    today = dt.date.today()
+    if "today" in t:
+        return today.isoformat()
+    if "yesterday" in t:
+        return (today - dt.timedelta(days=1)).isoformat()
+    m = re.search(r"(\d+)\+?\s*day", t)
+    if m:
+        d = (today - dt.timedelta(days=int(m.group(1)))).isoformat()
+        return ("before " + d) if "+" in t else d
+    return ""
+
+
+def fetch_company(c):
+    """Fetch one company's postings and return them in the common shape."""
+    ats = c["ats"]
+    if ats == "smartrecruiters":
+        return normalize(ats, c, fetch_paged_smartrecruiters(c["slug"]))
+    if ats == "workday":
+        return normalize(ats, c, fetch_paged_workday(c))
+    return normalize(ats, c, fetch_json(FEEDS[ats].format(slug=c["slug"])))
+
+
+def enrich(c, job):
+    """Fill in description (and Workday's real date and location) for one job.
+    Only called for new matching jobs, so it costs a handful of requests a day."""
+    ats = c["ats"]
+    try:
+        if ats == "workday":
+            info = fetch_json(WD_JOB.format(host=c["host"], tenant=c["tenant"], site=c["site"],
+                                            path=job["path"])).get("jobPostingInfo", {})
+            job["description"] = strip_html(info.get("jobDescription", ""))
+            if info.get("startDate"):
+                job["posted"] = info["startDate"][:10]
+            locs = [info.get("location", "")] + list(info.get("additionalLocations") or [])
+            locs = [l for l in locs if l]
+            if locs:
+                job["location"] = "; ".join(locs)
+        elif ats == "smartrecruiters":
+            d = fetch_json(job["detail"])
+            secs = (d.get("jobAd") or {}).get("sections") or {}
+            job["description"] = strip_html(" ".join(
+                (secs.get(k) or {}).get("text", "") for k in ("jobDescription", "qualifications", "additionalInformation")))
+            job["url"] = d.get("postingUrl") or job["url"]
+        elif ats == "workable":
+            d = fetch_json(WORKABLE_JOB.format(slug=c["slug"], id=job["id"]))
+            job["description"] = strip_html(" ".join(d.get(k, "") or "" for k in ("description", "requirements")))
+    except Exception:
+        pass  # keep the job; the ranker fetches the full posting anyway
 
 
 def strip_html(text):
@@ -51,8 +147,9 @@ def strip_html(text):
 
 # ---------- normalizing: every ATS -> one shape ----------
 
-def normalize(ats, company, data):
+def normalize(ats, c, data):
     """Return a list of dicts: id, company, title, location, url, posted, description."""
+    company = c["name"]
     jobs = []
     if ats == "greenhouse":
         for j in data.get("jobs", []):
@@ -88,6 +185,46 @@ def normalize(ats, company, data):
                 "posted": (j.get("publishedAt") or "")[:10],
                 "description": (j.get("descriptionPlain") or strip_html(j.get("descriptionHtml", ""))).strip(),
             })
+    elif ats == "workable":
+        for j in data.get("jobs", []):
+            locs = j.get("locations") or [{"city": j.get("city"), "region": j.get("state"), "country": j.get("country")}]
+            where = "; ".join(", ".join(x for x in (l.get("city"), l.get("region"), l.get("country")) if x)
+                              for l in locs if not l.get("hidden"))
+            jobs.append({
+                "id": str(j.get("shortcode") or j.get("code") or j.get("id")),
+                "title": j.get("title", ""),
+                "location": where + (" (remote ok)" if j.get("telecommuting") else ""),
+                "url": j.get("url") or j.get("shortlink") or f"https://apply.workable.com/{c['slug']}/j/{j.get('shortcode')}/",
+                "posted": (j.get("published_on") or j.get("created_at") or "")[:10],
+                "description": strip_html(j.get("description", "")),
+            })
+    elif ats == "smartrecruiters":
+        for j in data:
+            loc = j.get("location") or {}
+            where = ", ".join(x for x in (loc.get("city"), loc.get("region"), loc.get("country")) if x) or loc.get("fullLocation", "")
+            jobs.append({
+                "id": str(j["id"]),
+                "title": j.get("name", ""),
+                "location": where + (" (remote ok)" if loc.get("remote") else ""),
+                "url": f"https://jobs.smartrecruiters.com/{c['slug']}/{j['id']}",
+                "posted": (j.get("releasedDate") or "")[:10],
+                "description": "",
+                "detail": j.get("ref", ""),
+            })
+    elif ats == "workday":
+        for j in data:
+            path = j.get("externalPath", "")
+            if not path:
+                continue
+            jobs.append({
+                "id": path.rsplit("_", 1)[-1] if "_" in path else path,
+                "title": j.get("title", ""),
+                "location": j.get("locationsText", ""),
+                "url": f"https://{c['host']}/{c['site']}{path}",
+                "posted": workday_posted(j.get("postedOn")),
+                "description": "",
+                "path": path,
+            })
     else:
         raise ValueError(f"unknown ats: {ats}")
     for j in jobs:
@@ -101,6 +238,19 @@ def normalize(ats, company, data):
 def word_match(term, text):
     # whole-word, case-insensitive; "SRE" must not match "measure"
     return re.search(r"(?<![a-z0-9])" + re.escape(term.lower()) + r"(?![a-z0-9])", text) is not None
+
+
+def location_ok(c, job, final=False):
+    """Optional per-company "location_filter" regex, for big shared career sites
+    (e.g. Warner Bros. Games -> only NetherRealm's Chicago roles). Workday shows
+    "3 Locations" in the list, so that case waits for the job's detail page."""
+    pat = c.get("location_filter")
+    if not pat:
+        return True
+    loc = job.get("location", "")
+    if not final and re.fullmatch(r"\d+ Locations?", loc.strip()):
+        return True
+    return re.search(pat, loc, re.I) is not None
 
 
 def keep(job, filters):
@@ -129,15 +279,21 @@ def main():
 
     new, errors, checked = [], [], 0
     for c in companies:
-        url = FEEDS[c["ats"]].format(slug=c["slug"])
         try:
-            jobs = normalize(c["ats"], c["name"], fetch_json(url))
+            jobs = fetch_company(c)
         except Exception as e:  # one bad feed shouldn't stop the run
-            errors.append(f"{c['name']} ({c['ats']}/{c['slug']}): {e}")
+            where = c.get("slug") or f"{c.get('host')}/{c.get('site')}"
+            errors.append(f"{c['name']} ({c['ats']}/{where}): {e}")
             continue
+        jobs = [j for j in jobs if location_ok(c, j)]
         checked += len(jobs)
         for j in jobs:
             if j["key"] not in seen and keep(j, filters):
+                if c["ats"] in ("workday", "smartrecruiters", "workable") and (
+                        c["ats"] == "workday" or args.descriptions):
+                    enrich(c, j)  # Workday's list has no real date or description
+                    if not location_ok(c, j, final=True):
+                        continue
                 j["tier"] = c.get("tier", "")
                 new.append(j)
 
