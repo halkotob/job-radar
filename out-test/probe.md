@@ -1,0 +1,113 @@
+# Source probe
+
+## Careers pages scanned for board links
+- Avid: page failed (HTTP Error 429: Too Many Requests)
+- Dolby: no board link in page HTML
+- Bose: no board link in page HTML
+- Harman: page failed (<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)>)
+- Universal Music Group: no board link in page HTML
+- Warner Music Group: [('lever', 'wmg'), ('workday', 'wmg.wd1.myworkdayjobs.com', 'wmg', 'WMGGLOBAL'), ('workday', 'wmg.wd1.myworkdayjobs.com', 'wmg', 'WMGUS')]
+- LEGO: [('workday', 'lego.wd103.myworkdayjobs.com', 'lego', 'LEGO_External')]
+- Logitech: [('workday', 'logitech.wd5.myworkdayjobs.com', 'logitech', 'Logitech')]
+- Mattel: no board link in page HTML
+- Garmin: no board link in page HTML
+- Rivian: no board link in page HTML
+- Topgolf: [('workday', 'topgolf.wd501.myworkdayjobs.com', 'topgolf', 'TopgolfCareers')]
+- Live Nation / Ticketmaster: page failed (HTTP Error 429: Too Many Requests)
+- Corsair / Elgato: no board link in page HTML
+- Tonal: [('ashby', 'tonal')]
+- Wyze: no board link in page HTML
+- MLB: no board link in page HTML
+- Kaltura: page failed (HTTP Error 403: Forbidden)
+- OverDrive: no board link in page HTML
+- McGraw Hill: no board link in page HTML
+- Penguin Random House: no board link in page HTML
+- Macmillan: no board link in page HTML
+- Webtoon: no board link in page HTML
+- Riverside.fm: no board link in page HTML
+- Linktree: no board link in page HTML
+- Particle: no board link in page HTML
+- Brightcove: no board link in page HTML
+- Maxon: no board link in page HTML
+- SideFX: no board link in page HTML
+- Universal Audio careers: [('greenhouse', 'universalaudio')]
+- Dolby jobs: no board link in page HTML
+- Tixr: page failed (HTTP Error 403: Forbidden)
+- Agora: no board link in page HTML
+- Lux Machina: no board link in page HTML
+- Stardock: no board link in page HTML
+- Valve: no board link in page HTML
+- Disbelief: no board link in page HTML
+- Hoopla / Midwest Tape: no board link in page HTML
+- HarperCollins: no board link in page HTML
+- Simon & Schuster: page failed (HTTP Error 403: Forbidden)
+- Audible: no board link in page HTML
+- Funko: page failed (HTTP Error 403: Forbidden)
+- Roll20: page failed (HTTP Error 404: Not Found)
+- Ko-fi: no board link in page HTML
+- Plex: no board link in page HTML
+- Daily: no board link in page HTML
+
+## Board checks (fetch + title filter)
+- OK Jackbox Games [workable jackbox-games]: 0 postings, 0 after location filter, 0 title matches
+- OK High Voltage Software [workable high-voltage-software]: 3 postings, 3 after location filter, 0 title matches
+    - sample: Senior Unreal Programmer | Ontario, Canada (remote ok) | 2026-02-12 | https://apply.workable.com/j/AB8A1048FA
+    - sample: Technical Game Designer (Creator Tools) | Mexico (remote ok) | 2026-08-21 | https://apply.workable.com/j/EEA0FCB69E
+- OK Owlchemy Labs [workable owlchemy-labs]: 0 postings, 0 after location filter, 0 title matches
+- OK Double Fine [workable double-fine-production]: 0 postings, 0 after location filter, 0 title matches
+- OK Automattic [workable automattic]: 0 postings, 0 after location filter, 0 title matches
+- OK Bookshop.org [workable bookshop-org]: 0 postings, 0 after location filter, 0 title matches
+- OK Ghost [workable ghost]: 0 postings, 0 after location filter, 0 title matches
+- FAIL Encyclopaedia Britannica [workable britannica]: HTTP Error 404: Not Found
+- OK Encyclopaedia Britannica [workable encyclopaedia-britannica]: 0 postings, 0 after location filter, 0 title matches
+- FAIL Wowza [workable wowza-media-systems]: HTTP Error 404: Not Found
+- OK Balena [workable balena]: 0 postings, 0 after location filter, 0 title matches
+- OK Pixomondo [workable pxo]: 0 postings, 0 after location filter, 0 title matches
+- OK Foundry [workable foundry]: 0 postings, 0 after location filter, 0 title matches
+- OK Ingram Content Group [smartrecruiters IngramContentGroup1]: 20 postings, 20 after location filter, 0 title matches
+    - sample: Library Processor - FULL TIME - M-F $17.50/hr | Roseburg, OR, United States | 2026-12-04 | https://jobs.smartrecruiters.com/IngramContentGroup1/744000165337559
+    - sample: Human Resources Generalist (Operations) | Jackson, TN, United States | 2026-12-04 | https://jobs.smartrecruiters.com/IngramContentGroup1/744000165319239
+- OK Sportradar [smartrecruiters Sportradar]: 107 postings, 107 after location filter, 1 title matches
+    - sample: Client Support Specialist | New York, , United States (remote ok) | 2026-12-04 | https://jobs.smartrecruiters.com/Sportradar/744000165262709
+    - sample: Machine Learning Engineer (m/f/d) | Ljubljana, , Slovenia | 2026-12-04 | https://jobs.smartrecruiters.com/Sportradar/744000165256064
+    - MATCH: Platform Engineer (m/f/d) | Ljubljana, , Slovenia | 2026-09-24 | https://jobs.smartrecruiters.com/Sportradar/744000151583139-platform-engineer-m-f-d- | desc 4554 chars | final-loc-ok True
+- OK Fandango / Rotten Tomatoes (Versant) [smartrecruiters Versant3]: 0 postings, 0 after location filter, 0 title matches
+- FAIL DICE [greenhouse_eu dicefm-careers]: <urlopen error [Errno -2] Name or service not known>
+- FAIL Disguise [greenhouse_eu disguisetechnologiesltd]: <urlopen error [Errno -2] Name or service not known>
+- OK AXS (AEG) [greenhouse aegworldwide]: 122 postings, 122 after location filter, 2 title matches
+    - sample: Access Control - The Bowery Presents | Webster Hall | New York, NY | 2026-04-09 | https://job-boards.greenhouse.io/aegworldwide/jobs/8499407002
+    - sample: Accountant - The Bowery Presents | New York, NY | 2026-11-30 | https://job-boards.greenhouse.io/aegworldwide/jobs/8960372002
+    - MATCH: Salesforce Marketing Cloud (SFMC) Administrator & Solutions Engineer | Los Angeles, CA | 2026-10-28 | https://job-boards.greenhouse.io/aegworldwide/jobs/8922262002 | desc 5165 chars | final-loc-ok True
+    - MATCH: Systems Engineer | Los Angeles, CA | 2026-07-28 | https://job-boards.greenhouse.io/aegworldwide/jobs/8639534002 | desc 6576 chars | final-loc-ok True
+- OK Vivid Seats [greenhouse vividseatsllc]: 5 postings, 5 after location filter, 0 title matches
+    - sample: Full Stack Engineer III | Chicago, IL | 2026-10-26 | https://job-boards.greenhouse.io/vividseatsllc/jobs/5275502007?gh_jid=5275502007
+    - sample: Senior Email Marketing Specialist | Chicago, IL or Remote | 2026-04-22 | https://job-boards.greenhouse.io/vividseatsllc/jobs/5116460007?gh_jid=5116460007
+- FAIL Vivid Seats [greenhouse vividseats]: HTTP Error 404: Not Found
+- FAIL Runway [greenhouse runwayml]: HTTP Error 404: Not Found
+- OK Runway [ashby runway]: 3 postings, 3 after location filter, 0 title matches
+    - sample: ⚙️ Senior/Staff Platform Engineer | North America (remote ok) | 2026-01-22 | https://jobs.ashbyhq.com/Runway/950876a1-709e-49b7-93f3-6e130efdf6fa
+    - sample: ⚙️ Senior/Staff Product Engineer | North America (remote ok) | 2025-06-09 | https://jobs.ashbyhq.com/Runway/6dc52fd2-0ec0-4d93-9c67-23ebe95c2c4b
+- FAIL Super Evil Megacorp [ashby superevilmegacorp]: HTTP Error 404: Not Found
+- FAIL NetherRealm Studios (Warner Bros. Games Chicago) [workday warnerbros.wd5.myworkdayjobs.com/global]: HTTP Error 429: Too Many Requests
+- FAIL Raven Software [workday xboxgaming.wd1.myworkdayjobs.com/External]: HTTP Error 429: Too Many Requests
+- FAIL Gentex / Klipsch [workday gentex.wd5.myworkdayjobs.com/Gentex]: HTTP Error 429: Too Many Requests
+- FAIL Sonos [workday sonos.wd1.myworkdayjobs.com/Sonos]: HTTP Error 429: Too Many Requests
+- OK Meow Wolf [workday meowwolf.wd1.myworkdayjobs.com/MeowWolf]: 18 postings, 18 after location filter, 0 title matches
+    - sample: Security Officer (Part Time) | Grapevine, TX |  | https://meowwolf.wd1.myworkdayjobs.com/MeowWolf/job/Grapevine-TX/Security-Officer--Part-Time-_JR102885
+    - sample: Cook (Part Time) | Houston - Exhibition |  | https://meowwolf.wd1.myworkdayjobs.com/MeowWolf/job/Houston---Exhibition/Cook--Part-Time-_JR102891
+- FAIL Pixar [workday pixar.wd5.myworkdayjobs.com/Pixar_External_Career_Site]: HTTP Error 429: Too Many Requests
+- OK Warner Music Group [workday wmg.wd1.myworkdayjobs.com/WMGUS]: 57 postings, 57 after location filter, 0 title matches
+    - sample: Senior Analyst, Corporate Services FP&A | USA - New York - 1633 Broadway | 2026-12-02 | https://wmg.wd1.myworkdayjobs.com/WMGUS/job/USA---New-York---1633-Broadway/Senior-Analyst--Corporate-Services-FP-A_R-028472
+    - sample: Executive Assistant (contract/temp role) | USA - Los Angeles - 777 S. Santa Fe Ave | 2026-12-02 | https://wmg.wd1.myworkdayjobs.com/WMGUS/job/USA---Los-Angeles---777-S-Santa-Fe-Ave/Executive-Assistant_R-028925
+- FAIL Warner Music Group [workday wmg.wd1.myworkdayjobs.com/WMGGLOBAL]: HTTP Error 429: Too Many Requests
+- OK Warner Music Group [lever wmg]: 33 postings, 33 after location filter, 1 title matches
+    - sample: Backend Engineer | Bangalore | 2026-03-17 | https://jobs.lever.co/wmg/bd93e552-e497-44a2-bbae-4f2dc318b2f4
+    - sample: Data Scientist | Ontario | 2026-04-13 | https://jobs.lever.co/wmg/fb798213-4d68-47b4-8038-c63361e88742
+    - MATCH: Infrastructure Engineer - Oracle DBA | Bangalore | 2026-06-18 | https://jobs.lever.co/wmg/cc5124f5-1380-474e-95a5-611dad0654fe | desc 2604 chars | final-loc-ok True
+- FAIL LEGO [workday lego.wd103.myworkdayjobs.com/LEGO_External]: HTTP Error 429: Too Many Requests
+- FAIL Logitech [workday logitech.wd5.myworkdayjobs.com/Logitech]: HTTP Error 429: Too Many Requests
+- FAIL Topgolf [workday topgolf.wd501.myworkdayjobs.com/TopgolfCareers]: HTTP Error 429: Too Many Requests
+- OK Tonal [ashby tonal]: 27 postings, 27 after location filter, 0 title matches
+    - sample: Showroom Sales Supervisor (part-time) | Scottsdale, AZ | 2026-07-09 | https://jobs.ashbyhq.com/tonal/5edf29ed-1446-460c-831e-dfcc024fa70f
+    - sample: Showroom Sales Supervisor (full-time) | Scottsdale, AZ | 2026-11-12 | https://jobs.ashbyhq.com/tonal/d8d4750c-9ff0-4b72-af46-23d9abb0125a
+- OK Universal Audio careers [greenhouse universalaudio]: 0 postings, 0 after location filter, 0 title matches
