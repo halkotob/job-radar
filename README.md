@@ -1,6 +1,6 @@
 # Job Radar
 
-Checks the public job feeds of your target companies every morning and lists only the matching roles you haven't seen yet. Runs free on GitHub Actions.
+Checks the public job feeds (Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Workday) of your target companies every morning and lists only the matching roles you haven't seen yet. Runs free on GitHub Actions.
 
 ## Set up (once)
 1. On GitHub, go to **Actions** and enable workflows if GitHub asks.
@@ -33,8 +33,8 @@ Checks the public job feeds of your target companies every morning and lists onl
 | File | What it does |
 |---|---|
 | `job_radar.py` | Pulls the feeds, filters the titles, keeps only unseen jobs, writes `out/new_jobs_DATE.md` |
-| `discover.py` | Works out which system a company uses (Greenhouse, Lever or Ashby) |
-| `companies.json` | Companies checked daily |
+| `discover.py` | Works out which system a company uses (Greenhouse, Lever or Ashby; add Workable, SmartRecruiters and Workday companies by hand) |
+| `companies.json` | Companies checked daily. Feed boards need `ats` + `slug`; Workday needs `host`, `tenant`, `site` (from the careers URL) and can take a `location_filter` |
 | `candidates.json` | Companies to probe next. Add names here, then run Discover feeds |
 | `filters.json` | Title words to keep and drop. Matching is whole-word, so "SRE" won't match "measure" |
 | `seen.json` | Jobs already reported. Delete it to start fresh |
@@ -42,4 +42,4 @@ Checks the public job feeds of your target companies every morning and lists onl
 ## Run locally (optional)
 `python3 job_radar.py --descriptions` (Python 3.8+, nothing to install)
 
-Companies on Workday or their own careers sites (Blizzard, EA, Netflix, Disney, Adobe, Amazon, WBD and others) have no simple feed like this, so check those by hand.
+The radar can read Workday sites, but most of them block GitHub's servers (HTTP 429), so Workday companies and those on their own careers sites (Blizzard, EA, Netflix, Disney, Adobe, Amazon, WBD and others) are still checked by hand.
