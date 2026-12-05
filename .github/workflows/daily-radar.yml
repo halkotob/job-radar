@@ -2,8 +2,8 @@ name: Daily job radar
 
 on:
   schedule:
-    - cron: "47 10 * * *"   # backup run: GitHub sometimes starts scheduled runs late or skips them
-    - cron: "17 12 * * *"   # 12:17 UTC = 7:17am Detroit (EST); 8:17am during daylight time
+    - cron: "23 5 * * *"    # 05:23 UTC. GitHub often starts scheduled runs hours late, so run early
+    - cron: "41 7 * * *"    # backup run, 07:41 UTC; both land well before the 14:12 UTC shortlist task
   workflow_dispatch: {}      # "Run workflow" button for manual runs
 
 permissions:
