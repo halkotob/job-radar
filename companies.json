@@ -86,7 +86,6 @@
     {"name": "Ghost", "ats": "workable", "slug": "ghost", "tier": "4-books"},
     {"name": "Encyclopaedia Britannica", "ats": "workable", "slug": "encyclopaedia-britannica", "tier": "4-books"},
     {"name": "Wowza", "ats": "workable", "slug": "wowza", "tier": "4-video-live"},
-    {"name": "Balena", "ats": "workable", "slug": "balena", "tier": "4-iot"},
     {"name": "Pixomondo", "ats": "workable", "slug": "pxo", "tier": "4-experiences"},
     {"name": "Foundry", "ats": "workable", "slug": "foundry", "tier": "4-experiences"},
     {"name": "Ingram Content Group", "ats": "smartrecruiters", "slug": "IngramContentGroup1", "tier": "4-books"},
