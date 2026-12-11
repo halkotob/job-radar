@@ -34,7 +34,7 @@ Checks the public job feeds (Greenhouse, Lever, Ashby, Workable, SmartRecruiters
 |---|---|
 | `job_radar.py` | Pulls the feeds, filters the titles, keeps only unseen jobs, writes `out/new_jobs_DATE.md` |
 | `discover.py` | Works out which system a company uses (Greenhouse, Lever or Ashby; add Workable, SmartRecruiters and Workday companies by hand) |
-| `companies.json` | Companies checked daily. Feed boards need `ats` + `slug`; Workday needs `host`, `tenant`, `site` (from the careers URL) and can take a `location_filter`. Also: `gem` + `slug`; `jibe` + `host`; `oracle` + `host`, `site`; `amazon` + `query` and a `match` regex for one brand (Audible, Ring, IMDb); `phenom` + `host`, `locale` (Phenom's paging is unstable, so it catches ~90-95% of postings) |
+| `companies.json` | Companies checked daily. Feed boards need `ats` + `slug`; Workday needs `host`, `tenant`, `site` (from the careers URL) and can take a `location_filter`. Also: `gem` + `slug`; `jibe` + `host`; `oracle` + `host`, `site`; `amazon` + `query` and a `match` regex for one brand (Audible, Ring, IMDb); `phenom` + `host`, `locale` (Phenom's paging is unstable, so it may miss a few postings) |
 | `candidates.json` | Companies to probe next. Add names here, then run Discover feeds |
 | `filters.json` | Title words to keep and drop (whole-word, so "SRE" won't match "measure"), and `us_only`, which skips postings clearly outside the US. Vague locations like "Remote" are kept; tune with `non_us_terms` and `us_terms` |
 | `seen.json` | Jobs already reported. Delete it to start fresh |

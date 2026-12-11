@@ -127,15 +127,14 @@ def fetch_paged_amazon(c):
 
 def fetch_paged_phenom(c):
     # Phenom career sites (e.g. Bose) embed 10 results per page as JSON. Their paging
-    # isn't stable (pages repeat some jobs and skip others), so read the list in two
-    # sort orders and merge: that catches ~90-95% of postings. Keep such companies
-    # in the hand-check rotation too.
+    # isn't stable (pages repeat some jobs and skip others), so read the list in three
+    # orders (newest first, oldest first, default) and merge: that catches most
+    # postings, not all. Keep such companies in the hand-check rotation too.
     found = {}
-    for order in ("desc", "asc"):
+    for order in ("&sortBy=postedDate&sortOrder=desc", "&sortBy=postedDate&sortOrder=asc", ""):
         offset = 0
         while offset < MAX_JOBS:
-            page = fetch_text(PHENOM_LIST.format(host=c["host"], locale=c["locale"], offset=offset)
-                              + f"&sortBy=postedDate&sortOrder={order}")
+            page = fetch_text(PHENOM_LIST.format(host=c["host"], locale=c["locale"], offset=offset) + order)
             block = json_after(page, "eagerLoadRefineSearch", "{")
             if block is None:
                 raise ValueError("no job data in page")
