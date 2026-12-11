@@ -70,7 +70,6 @@
     {"name": "Fandom", "ats": "greenhouse", "slug": "fandom", "tier": "4-experiences"},
     {"name": "Laika", "ats": "greenhouse", "slug": "laika", "tier": "4-experiences"},
     {"name": "Exploding Kittens", "ats": "lever", "slug": "explodingkittens", "tier": "4-experiences"},
-    {"name": "AXS (AEG)", "ats": "greenhouse", "slug": "aegworldwide", "tier": "4-video-live"},
     {"name": "Vivid Seats", "ats": "greenhouse", "slug": "vividseatsllc", "tier": "4-video-live"},
     {"name": "DICE", "ats": "greenhouse", "slug": "dicefm-careers", "tier": "4-video-live"},
     {"name": "Disguise", "ats": "greenhouse", "slug": "disguisetechnologiesltd", "tier": "4-experiences"},
