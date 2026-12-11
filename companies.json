@@ -1,5 +1,5 @@
 {
-  "_note": "ats = greenhouse | lever | ashby | workable | smartrecruiters (slug = the company's board name in the feed URL), or workday (host, tenant, site from the careers URL; optional location_filter regex). Most Workday sites block GitHub's servers (HTTP 429), so none are listed yet. Add companies by copying a line. Original 37 verified live 2026-11-24; tier-4 expansion companies (approved 2026-11-29) added 2026-12-05.",
+  "_note": "ats = greenhouse | lever | ashby | workable | smartrecruiters (slug = the company's board name in the feed URL), or workday (host, tenant, site from the careers URL; optional location_filter regex). Also gem (slug), jibe (host), oracle (host, site), amazon (query plus a match regex for one brand) and phenom (host, locale). Most Workday sites block GitHub's servers (HTTP 429), so none are listed yet. Add companies by copying a line. Original 37 verified live 2026-11-24; tier-4 expansion companies (approved 2026-11-29) added 2026-12-05.",
   "companies": [
     {"name": "Epic Games", "ats": "greenhouse", "slug": "epicgames", "tier": "1-games"},
     {"name": "Riot Games", "ats": "greenhouse", "slug": "riotgames", "tier": "1-games"},
@@ -87,6 +87,13 @@
     {"name": "Wowza", "ats": "workable", "slug": "wowza", "tier": "4-video-live"},
     {"name": "Pixomondo", "ats": "workable", "slug": "pxo", "tier": "4-experiences"},
     {"name": "Foundry", "ats": "workable", "slug": "foundry", "tier": "4-experiences"},
-    {"name": "Ingram Content Group", "ats": "smartrecruiters", "slug": "IngramContentGroup1", "tier": "4-books"}
+    {"name": "Ingram Content Group", "ats": "smartrecruiters", "slug": "IngramContentGroup1", "tier": "4-books"},
+    {"name": "Bose", "ats": "phenom", "host": "careers.bose.com", "locale": "us/en", "tier": "4-audio"},
+    {"name": "Audible", "ats": "amazon", "query": "audible", "match": "\\bAudible\\b", "tier": "4-books"},
+    {"name": "McGraw Hill", "ats": "jibe", "host": "careers.mheducation.com", "tier": "4-books"},
+    {"name": "IMDb", "ats": "amazon", "query": "imdb", "match": "\\bIMDb\\b", "tier": "4-experiences"},
+    {"name": "Wyze", "ats": "gem", "slug": "wyzecam-com", "tier": "4-iot"},
+    {"name": "Ring", "ats": "amazon", "query": "ring", "match": "\\bRing\\b", "tier": "4-iot"},
+    {"name": "Corsair / Elgato", "ats": "oracle", "host": "edix.fa.us2.oraclecloud.com", "site": "CX_1", "tier": "4-iot"}
   ]
 }
