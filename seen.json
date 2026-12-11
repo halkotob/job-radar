@@ -1,4 +1,6 @@
 [
+"amazon:Audible:10613640",
+"amazon:Ring:10410364",
 "ashby:WHOOP:bb79c08d-af48-449c-ba31-2c4b75ab77e1",
 "ashby:WHOOP:dc4606a5-b412-4943-acdb-7333b05c8ffe",
 "ashby:thatgamecompany:c89ddd00-9e03-44a0-b78f-1183a95b8632",
@@ -70,5 +72,7 @@
 "greenhouse:Scopely:5411533008",
 "greenhouse:Scopely:5412645008",
 "greenhouse:SoundCloud:8949720002",
-"greenhouse:Wurl:4731770006"
+"greenhouse:Wurl:4731770006",
+"phenom:Bose:R29123",
+"phenom:Bose:R29179"
 ]
