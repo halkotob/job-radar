@@ -1,6 +1,6 @@
 # Job Radar
 
-Checks the public job feeds (Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Workday) of your target companies every morning and lists only the matching roles you haven't seen yet. Runs free on GitHub Actions.
+Checks the public job feeds (Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Workday, Gem, Jibe, Oracle Recruiting, amazon.jobs, Phenom) of your target companies every morning and lists only the matching roles you haven't seen yet. Runs free on GitHub Actions.
 
 ## Set up (once)
 1. On GitHub, go to **Actions** and enable workflows if GitHub asks.
@@ -34,7 +34,7 @@ Checks the public job feeds (Greenhouse, Lever, Ashby, Workable, SmartRecruiters
 |---|---|
 | `job_radar.py` | Pulls the feeds, filters the titles, keeps only unseen jobs, writes `out/new_jobs_DATE.md` |
 | `discover.py` | Works out which system a company uses (Greenhouse, Lever or Ashby; add Workable, SmartRecruiters and Workday companies by hand) |
-| `companies.json` | Companies checked daily. Feed boards need `ats` + `slug`; Workday needs `host`, `tenant`, `site` (from the careers URL) and can take a `location_filter` |
+| `companies.json` | Companies checked daily. Feed boards need `ats` + `slug`; Workday needs `host`, `tenant`, `site` (from the careers URL) and can take a `location_filter`. Also: `gem` + `slug`; `jibe` + `host`; `oracle` + `host`, `site`; `amazon` + `query` and a `match` regex for one brand (Audible, Ring, IMDb); `phenom` + `host`, `locale` (Phenom's paging is unstable, so it catches ~90-95% of postings) |
 | `candidates.json` | Companies to probe next. Add names here, then run Discover feeds |
 | `filters.json` | Title words to keep and drop (whole-word, so "SRE" won't match "measure"), and `us_only`, which skips postings clearly outside the US. Vague locations like "Remote" are kept; tune with `non_us_terms` and `us_terms` |
 | `seen.json` | Jobs already reported. Delete it to start fresh |
@@ -42,4 +42,4 @@ Checks the public job feeds (Greenhouse, Lever, Ashby, Workable, SmartRecruiters
 ## Run locally (optional)
 `python3 job_radar.py --descriptions` (Python 3.8+, nothing to install)
 
-The radar can read Workday sites, but most of them block GitHub's servers (HTTP 429), so Workday companies and those on their own careers sites (Blizzard, EA, Netflix, Disney, Adobe, Amazon, WBD and others) are still checked by hand.
+The radar can read Workday sites, but most of them block GitHub's servers (HTTP 429), so Workday companies and those on their own careers sites (Blizzard, EA, Netflix, Disney, Adobe, WBD and others) are still checked by hand. Amazon brands (Audible, Ring, IMDb) are read through amazon.jobs' search feed.

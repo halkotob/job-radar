@@ -41,6 +41,14 @@ WD_LIST = "https://{host}/wday/cxs/{tenant}/{site}/jobs"
 WD_JOB = "https://{host}/wday/cxs/{tenant}/{site}{path}"
 WD_PAGE = 20          # Workday's maximum page size
 WD_MAX_JOBS = 3000    # safety cap per Workday site
+GEM_LIST = "https://api.gem.com/job_board/v0/{slug}/job_posts/"
+JIBE_LIST = "https://{host}/api/jobs?page={page}&limit=100"
+ORACLE_LIST = ("https://{host}/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true"
+               "&expand=requisitionList.secondaryLocations&finder=findReqs;siteNumber={site},limit=200,offset={offset}")
+AMAZON_LIST = "https://www.amazon.jobs/en/search.json?base_query={query}&country=USA&result_limit=100&offset={offset}"
+PHENOM_LIST = "https://{host}/{locale}/search-results?from={offset}&s=1"
+PHENOM_JOB = "https://{host}/{locale}/job/{seq}"
+MAX_JOBS = 1500       # safety cap for the paged readers below
 DESC_CHARS = 1500  # how much of each description to keep in the digest
 
 
@@ -55,6 +63,90 @@ def fetch_json(url, body=None):
     req = urllib.request.Request(url, data=data, headers=headers)
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.loads(r.read().decode("utf-8"))
+
+
+def fetch_text(url):
+    headers = {"User-Agent": "Mozilla/5.0 (compatible; job-radar/1.0)", "Accept": "text/html"}
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return r.read().decode("utf-8", errors="replace")
+
+
+def json_after(text, key, opener):
+    """Pull the JSON array/object that follows `"key":` in a page's inline script."""
+    i = text.find(f'"{key}":{opener}')
+    if i < 0:
+        return None
+    return json.JSONDecoder().raw_decode(text, i + len(key) + 3)[0]
+
+
+def fetch_paged_jibe(c):
+    # Jibe career sites (e.g. McGraw Hill) answer /api/jobs with JSON
+    items, page = [], 1
+    while len(items) < MAX_JOBS:
+        d = fetch_json(JIBE_LIST.format(host=c["host"], page=page))
+        batch = d.get("jobs", [])
+        items += batch
+        if not batch or len(items) >= d.get("totalCount", 0):
+            return items
+        page += 1
+    return items
+
+
+def fetch_paged_oracle(c):
+    # Oracle Recruiting Cloud's public candidate-experience API
+    items, offset = [], 0
+    while len(items) < MAX_JOBS:
+        d = fetch_json(ORACLE_LIST.format(host=c["host"], site=c["site"], offset=offset))
+        block = (d.get("items") or [{}])[0]
+        batch = block.get("requisitionList", [])
+        items += batch
+        offset += len(batch)
+        if not batch or offset >= block.get("TotalJobsCount", 0):
+            return items
+    return items
+
+
+def fetch_paged_amazon(c):
+    # amazon.jobs search feed; "match" (a case-sensitive regex) keeps only one brand's
+    # roles, since most Audible/Ring/IMDb jobs are filed under Amazon's own company name
+    items, offset = [], 0
+    while offset < MAX_JOBS:
+        d = fetch_json(AMAZON_LIST.format(query=urllib.parse.quote(c["query"]), offset=offset))
+        batch = d.get("jobs", [])
+        items += batch
+        offset += len(batch)
+        if not batch or offset >= d.get("hits", 0):
+            break
+    pat = c.get("match")
+    if pat:
+        items = [j for j in items if re.search(pat, " ".join(
+            str(j.get(k) or "") for k in ("title", "company_name", "description")))]
+    return items
+
+
+def fetch_paged_phenom(c):
+    # Phenom career sites (e.g. Bose) embed 10 results per page as JSON. Their paging
+    # isn't stable (pages repeat some jobs and skip others), so read the list in two
+    # sort orders and merge: that catches ~90-95% of postings. Keep such companies
+    # in the hand-check rotation too.
+    found = {}
+    for order in ("desc", "asc"):
+        offset = 0
+        while offset < MAX_JOBS:
+            page = fetch_text(PHENOM_LIST.format(host=c["host"], locale=c["locale"], offset=offset)
+                              + f"&sortBy=postedDate&sortOrder={order}")
+            block = json_after(page, "eagerLoadRefineSearch", "{")
+            if block is None:
+                raise ValueError("no job data in page")
+            batch = (block.get("data") or {}).get("jobs", [])
+            for j in batch:
+                found.setdefault(j.get("jobId") or j.get("jobSeqNo"), j)
+            offset += 10
+            if not batch or offset >= block.get("totalHits", 0):
+                break
+            time.sleep(0.2)
+    return list(found.values())
 
 
 def fetch_paged_smartrecruiters(slug):
@@ -108,6 +200,10 @@ def fetch_company(c):
         return normalize(ats, c, fetch_paged_smartrecruiters(c["slug"]))
     if ats == "workday":
         return normalize(ats, c, fetch_paged_workday(c))
+    if ats == "gem":
+        return normalize(ats, c, fetch_json(GEM_LIST.format(slug=c["slug"])))
+    if ats in ("jibe", "oracle", "amazon", "phenom"):
+        return normalize(ats, c, globals()[f"fetch_paged_{ats}"](c))
     return normalize(ats, c, fetch_json(FEEDS[ats].format(slug=c["slug"])))
 
 
@@ -135,6 +231,11 @@ def enrich(c, job):
         elif ats == "workable":
             d = fetch_json(WORKABLE_JOB.format(slug=c["slug"], id=job["id"]))
             job["description"] = strip_html(" ".join(d.get(k, "") or "" for k in ("description", "requirements")))
+        elif ats == "phenom":
+            detail = json_after(fetch_text(job["url"]), "jobDetail", "{") or {}
+            desc = ((detail.get("data") or {}).get("job") or {}).get("description", "")
+            if desc:
+                job["description"] = strip_html(desc)
     except Exception:
         pass  # keep the job; the ranker fetches the full posting anyway
 
@@ -224,6 +325,64 @@ def normalize(ats, c, data):
                 "posted": workday_posted(j.get("postedOn")),
                 "description": "",
                 "path": path,
+            })
+    elif ats == "gem":
+        for j in data:
+            jobs.append({
+                "id": str(j["id"]),
+                "title": j.get("title", ""),
+                "location": (j.get("location") or {}).get("name", ""),
+                "url": j.get("absolute_url", ""),
+                "posted": (j.get("first_published_at") or j.get("updated_at") or "")[:10],
+                "description": strip_html(j.get("content", "")),
+            })
+    elif ats == "jibe":
+        for j in data:
+            d = j.get("data") or {}
+            jobs.append({
+                "id": str(d.get("req_id") or d.get("slug")),
+                "title": d.get("title", ""),
+                "location": d.get("full_location") or ", ".join(
+                    x for x in (d.get("city"), d.get("state"), d.get("country")) if x),
+                "url": f"https://{c['host']}/jobs/{d.get('req_id')}",
+                "posted": (d.get("posted_date") or "")[:10],
+                "description": strip_html(d.get("description", "")),
+            })
+    elif ats == "oracle":
+        for j in data:
+            locs = [j.get("PrimaryLocation", "")] + [l.get("Name", "") for l in j.get("secondaryLocations") or []]
+            jobs.append({
+                "id": str(j["Id"]),
+                "title": j.get("Title", ""),
+                "location": "; ".join(l for l in locs if l),
+                "url": f"https://{c['host']}/hcmUI/CandidateExperience/en/sites/{c['site']}/job/{j['Id']}",
+                "posted": (j.get("PostedDate") or "")[:10],
+                "description": strip_html(j.get("ShortDescriptionStr", "")),
+            })
+    elif ats == "amazon":
+        for j in data:
+            try:
+                posted = dt.datetime.strptime(j.get("posted_date", ""), "%B %d, %Y").date().isoformat()
+            except ValueError:
+                posted = ""
+            jobs.append({
+                "id": str(j.get("id_icims") or j.get("id")),
+                "title": j.get("title", ""),
+                "location": j.get("normalized_location") or j.get("location", ""),
+                "url": "https://www.amazon.jobs" + j.get("job_path", ""),
+                "posted": posted,
+                "description": strip_html(" ".join(j.get(k) or "" for k in (
+                    "description", "basic_qualifications", "preferred_qualifications"))),
+            })
+    elif ats == "phenom":
+        for j in data:
+            jobs.append({
+                "id": str(j.get("jobId") or j.get("jobSeqNo")),
+                "title": j.get("title", ""),
+                "location": j.get("cityStateCountry") or j.get("location", ""),
+                "url": PHENOM_JOB.format(host=c["host"], locale=c["locale"], seq=j.get("jobSeqNo", "")),
+                "posted": (j.get("postedDate") or j.get("dateCreated") or "")[:10],
+                "description": j.get("descriptionTeaser", ""),
             })
     else:
         raise ValueError(f"unknown ats: {ats}")
@@ -326,7 +485,7 @@ def main():
             jobs = kept
         for j in jobs:
             if j["key"] not in seen and keep(j, filters):
-                if c["ats"] in ("workday", "smartrecruiters", "workable") and (
+                if c["ats"] in ("workday", "smartrecruiters", "workable", "phenom") and (
                         c["ats"] == "workday" or args.descriptions):
                     enrich(c, j)  # Workday's list has no real date or description
                     if not location_ok(c, j, final=True):
