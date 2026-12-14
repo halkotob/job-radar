@@ -35,7 +35,13 @@ jobs:
           git config user.email "job-radar-bot@users.noreply.github.com"
           git add seen.json out/
           git diff --cached --quiet || git commit -m "radar: ${{ steps.radar.outputs.new_count }} new matches"
-          git push
+          # Another commit may have landed on main while feeds were pulled
+          ok=0
+          for i in 1 2 3; do
+            if git pull --rebase origin main && git push; then ok=1; break; fi
+            sleep 10
+          done
+          [ "$ok" = 1 ]
 
       - name: Open an issue with today's matches
         if: steps.radar.outputs.new_count != '0'
