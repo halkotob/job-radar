@@ -54,6 +54,7 @@
     {"name": "Substack", "ats": "ashby", "slug": "substack", "tier": "4-books"},
     {"name": "Philo", "ats": "ashby", "slug": "philo", "tier": "4-video-live"},
     {"name": "Wurl", "ats": "greenhouse", "slug": "wurljobs", "tier": "4-video-live"},
+    {"name": "MLB", "ats": "greenhouse", "slug": "majorleaguebaseball", "tier": "4-video-live"},
     {"name": "Eventbrite", "ats": "greenhouse", "slug": "eventbriteinc", "tier": "4-video-live"},
     {"name": "LiveKit", "ats": "ashby", "slug": "livekit", "tier": "4-video-live"},
     {"name": "Restream", "ats": "ashby", "slug": "restream", "tier": "4-video-live"},
