@@ -90,6 +90,7 @@
     {"name": "Pixomondo", "ats": "workable", "slug": "pxo", "tier": "4-experiences"},
     {"name": "Foundry", "ats": "workable", "slug": "foundry", "tier": "4-experiences"},
     {"name": "Ingram Content Group", "ats": "smartrecruiters", "slug": "IngramContentGroup1", "tier": "4-books"},
+    {"name": "Mattel", "ats": "smartrecruiters", "slug": "MattelInc", "tier": "4-experiences"},
     {"name": "Bose", "ats": "phenom", "host": "careers.bose.com", "locale": "us/en", "tier": "4-audio"},
     {"name": "Audible", "ats": "amazon", "query": "audible", "match": "\\bAudible\\b", "tier": "4-books"},
     {"name": "McGraw Hill", "ats": "jibe", "host": "careers.mheducation.com", "tier": "4-books"},
